@@ -36,8 +36,11 @@ const end = isCurrent ? null : dayjs(workExperience.end_date)
     <h3 class="font-sans text-xl leading-snug font-semibold tracking-tight">
       {workExperience.title}
     </h3>
+    <p class="mt-0.5 font-sans text-lg leading-snug font-medium text-ink">
+      {workExperience.company}
+    </p>
     {workExperience.description && (
-      <p class="mt-2 text-ink-soft">{workExperience.description}</p>
+      <p class="mt-4 text-ink-soft">{workExperience.description}</p>
     )}
     {workExperience.responsibilities?.length ? (
       <ul class="mt-4 grid list-disc gap-2 pl-5 marker:text-accent">

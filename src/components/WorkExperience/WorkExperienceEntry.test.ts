@@ -6,6 +6,7 @@ const container = await AstroContainer.create()
 
 const workExperience = {
   title: 'Developer',
+  company: 'Acme Ltd',
   description: 'Built things',
   location: 'Remote',
   start_date: '2020-03-15',
@@ -14,7 +15,7 @@ const workExperience = {
 }
 
 describe('WorkExperienceEntry', () => {
-  test('renders title, location, description and responsibilities', async () => {
+  test('renders title, company, location, description and responsibilities', async () => {
     // Arrange
     const props = { workExperience }
 
@@ -23,6 +24,7 @@ describe('WorkExperienceEntry', () => {
 
     // Assert
     expect(html).toContain('Developer')
+    expect(html).toContain('Acme Ltd')
     expect(html).toContain('Remote')
     expect(html).toContain('Built things')
     expect(html).toMatch(/<li[^>]*>Wrote code<\/li>/)

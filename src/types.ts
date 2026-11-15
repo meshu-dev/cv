@@ -29,6 +29,7 @@ export type Skill = {
 
 export type WorkExperience = {
   title: string
+  company: string
   description: string
   location: string
   start_date: string
