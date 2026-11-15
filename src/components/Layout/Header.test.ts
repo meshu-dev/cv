@@ -14,7 +14,7 @@ describe('Header', () => {
     // Assert
     expect(html).toContain('href="#body-wrapper"')
     expect(html).toContain('Skip to content')
-    expect(html).toContain('Mesh&apos;s CV')
+    expect(html).toMatch(/<p[^>]*>CV<\/p>/)
   })
 
   test('renders the download link when a pdfUrl is given', async () => {
