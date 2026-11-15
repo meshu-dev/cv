@@ -7,4 +7,8 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
+  {
+    files: ['*.mjs', '*.config.ts'],
+    languageOptions: { globals: { process: 'readonly' } },
+  },
 )
