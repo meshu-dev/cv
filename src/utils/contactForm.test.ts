@@ -60,6 +60,32 @@ describe('submitForm', () => {
     expect(showToast).toHaveBeenCalledWith(ToastType.Success, 'Sent')
   })
 
+  test('clears the form on success', async () => {
+    // Arrange
+    sendMessageMock.mockResolvedValue({ success: true, message: 'Sent' })
+    const form = document.querySelector<HTMLFormElement>('#contactform-form')!
+    form.reset = vi.fn()
+
+    // Act
+    await submitForm()
+
+    // Assert
+    expect(form.reset).toHaveBeenCalledOnce()
+  })
+
+  test('keeps the form values when the API reports failure', async () => {
+    // Arrange
+    sendMessageMock.mockResolvedValue({ success: false, message: 'Rejected' })
+    const form = document.querySelector<HTMLFormElement>('#contactform-form')!
+    form.reset = vi.fn()
+
+    // Act
+    await submitForm()
+
+    // Assert
+    expect(form.reset).not.toHaveBeenCalled()
+  })
+
   test('shows an error toast when the API reports failure', async () => {
     // Arrange
     sendMessageMock.mockResolvedValue({ success: false, message: 'Rejected' })

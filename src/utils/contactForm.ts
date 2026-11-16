@@ -23,6 +23,7 @@ export const submitForm = async () => {
       )
 
       if (response.success) {
+        form.reset()
         closeDialog('#contactform')
         showToast(ToastType.Success, response.message)
       } else if (response.message) {
