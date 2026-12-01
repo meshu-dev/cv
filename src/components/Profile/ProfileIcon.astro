@@ -7,6 +7,21 @@ interface Props {
 }
 
 const { profileSite } = Astro.props
+
+// Every glyph should look the same width and height, but each one fills a different share of its own square canvas
+// (the globe only fills about 88% of it). The share each icon's drawing fills, measured in the browser;
+// the icon is sized up so that the drawing, not the canvas, comes out at the target width.
+const targetWidthRem = 1.375
+const drawnWidthShare: Record<string, number> = {
+  'simple-icons:github': 1,
+  'simple-icons:linkedin': 1,
+  'codicon:globe': 0.875,
+}
+// The YouTube logo is wide, so it is stretched vertically (24 / 16.9) to fill the same square as the others
+const stretchY = profileSite.icon === 'simple-icons:youtube' ? 1.419 : 1
+const iconSizeRem = (
+  targetWidthRem / (drawnWidthShare[profileSite.icon] ?? 1)
+).toFixed(3)
 ---
 
 <a
@@ -17,5 +32,9 @@ const { profileSite } = Astro.props
   aria-label={profileSite.name}
   class="no-print grid size-10 place-items-center rounded-md text-ink transition-colors hover:bg-white hover:text-accent"
 >
-  <Icon name={profileSite.icon} class="size-5.5" aria-hidden="true" />
+  <Icon
+    name={profileSite.icon}
+    style={`width: ${iconSizeRem}rem; height: ${iconSizeRem}rem; transform: scaleY(${stretchY})`}
+    aria-hidden="true"
+  />
 </a>
