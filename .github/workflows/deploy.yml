@@ -3,6 +3,8 @@ name: Deploy
 on:
   push:
     tags: ['v*']
+  # Started from Portfolio Admin's Deploy page, to publish changed content without a new version
+  workflow_dispatch:
 
 permissions:
   contents: read
