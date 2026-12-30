@@ -1,8 +1,10 @@
-/// <reference types="vitest/config" />
 import { getViteConfig } from 'astro/config'
+import { configDefaults } from 'vitest/config'
 
 export default getViteConfig({
   test: {
+    // e2e/ holds the Playwright tests, which run with npm run test:e2e
+    exclude: [...configDefaults.exclude, 'e2e/**'],
     typecheck: { enabled: true, ignoreSourceErrors: true },
     coverage: {
       provider: 'v8',
