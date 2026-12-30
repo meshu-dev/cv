@@ -1,4 +1,4 @@
-[![CI](https://github.com/meshu-dev/cv/actions/workflows/ci.yml/badge.svg)](https://github.com/meshu-dev/cv/actions)
+[![CI](https://github.com/meshu-dev/cv/actions/workflows/ci.yml/badge.svg)](https://github.com/meshu-dev/cv/actions)&nbsp;&nbsp;
 [![Deploy](https://github.com/meshu-dev/cv/actions/workflows/deploy.yml/badge.svg)](https://github.com/meshu-dev/cv/actions)
 
 # Astro Starter Kit: Minimal
